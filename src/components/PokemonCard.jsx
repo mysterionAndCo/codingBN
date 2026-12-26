@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link } from "react-router"
 import Artwork from "./Artwork.jsx"
 import TypeList from "./TypeList.jsx"
 import { useTeam } from "../hooks/useTeam.jsx"

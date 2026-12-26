@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router";
 import PokemonCard from "../components/PokemonCard.jsx";
 import useCatalogue from "../hooks/useCatalogue.js";
 import useTitle from "../hooks/useTitle.js";
@@ -128,7 +128,6 @@ export default function FieldGuidePage() {
             </select>
           </label>
 
-          // TODO: maybe sort by stat later, assignment only needs number/name
           <label className="field">
             <span>Sort by</span>
             <select

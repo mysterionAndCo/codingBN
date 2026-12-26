@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import Artwork from "../components/Artwork.jsx";
 import Matchups from "../components/Matchups.jsx";
 import TypeList from "../components/TypeList.jsx";

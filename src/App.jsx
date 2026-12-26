@@ -1,26 +1,26 @@
-import { useEffect } from "react"
-import { Routes, Route, useLocation } from "react-router-dom"
-import Header from "./components/Header.jsx"
-import Footer from "./components/Footer.jsx"
-import FieldGuide from "./pages/FieldGuide.jsx"
-import PokemonPage from "./pages/PokemonPage.jsx"
-import TeamBuilder from "./pages/TeamBuilder.jsx"
-import Compare from "./pages/Compare.jsx"
-import Quiz from "./pages/Quiz.jsx"
-import NotFound from "./pages/NotFound.jsx"
-import useTheme from "./hooks/useTheme.js"
-import { TeamProvider } from "./hooks/useTeam.jsx"
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router";
+import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
+import FieldGuide from "./pages/FieldGuide.jsx";
+import PokemonPage from "./pages/PokemonPage.jsx";
+import TeamBuilder from "./pages/TeamBuilder.jsx";
+import Compare from "./pages/Compare.jsx";
+import Quiz from "./pages/Quiz.jsx";
+import NotFound from "./pages/NotFound.jsx";
+import useTheme from "./hooks/useTheme.js";
+import { TeamProvider } from "./hooks/useTeam.jsx";
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
-  return null
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
 }
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme()
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <TeamProvider>
@@ -41,5 +41,5 @@ export default function App() {
       </main>
       <Footer />
     </TeamProvider>
-  )
+  );
 }

@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react"
-import { Link, useParams } from "react-router-dom"
-import Artwork from "../components/Artwork.jsx"
-import Matchups from "../components/Matchups.jsx"
-import StatBars from "../components/StatBars.jsx"
-import TypeList from "../components/TypeList.jsx"
-import useTitle from "../hooks/useTitle.js"
-import { useTeam } from "../hooks/useTeam.jsx"
-import { fetchPokemonDetail } from "../lib/pokemonApi.js"
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router";
+import Artwork from "../components/Artwork.jsx";
+import Matchups from "../components/Matchups.jsx";
+import StatBars from "../components/StatBars.jsx";
+import TypeList from "../components/TypeList.jsx";
+import useTitle from "../hooks/useTitle.js";
+import { useTeam } from "../hooks/useTeam.jsx";
+import { fetchPokemonDetail } from "../lib/pokemonApi.js";
 import {
   TEAM_SIZE,
   baseStatTotal,
@@ -14,69 +14,73 @@ import {
   findSample,
   padNumber,
   typeName,
-} from "../lib/pokemon.js"
+} from "../lib/pokemon.js";
 
 export default function PokemonDetailPage() {
-  const { id } = useParams()
-  const [pokemon, setPokemon] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState("")
-  const [notFound, setNotFound] = useState(false)
-  const [notice, setNotice] = useState("")
-  const [attempt, setAttempt] = useState(0)
+  const { id } = useParams();
+  const [pokemon, setPokemon] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [notFound, setNotFound] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [attempt, setAttempt] = useState(0);
 
-  const { team, toggleTeam } = useTeam()
-  const name = pokemon ? displayName(pokemon.name) : ""
-  useTitle(pokemon ? name : "Pokémon")
+  const { team, toggleTeam } = useTeam();
+  const name = pokemon ? displayName(pokemon.name) : "";
+  useTitle(pokemon ? name : "Pokémon");
 
   useEffect(() => {
-    let ignore = false
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 10000)
+    let ignore = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
 
-    setLoading(true)
-    setError("")
-    setNotFound(false)
-    setNotice("")
+    setLoading(true);
+    setError("");
+    setNotFound(false);
+    setNotice("");
 
     fetchPokemonDetail(id, controller.signal)
       .then((result) => {
-        if (ignore) return
+        if (ignore) return;
         if (!result) {
-          setNotFound(true)
+          setNotFound(true);
         } else {
-          setPokemon(result)
+          setPokemon(result);
         }
       })
       .catch(() => {
-        if (ignore) return
+        if (ignore) return;
         // offline? try the sample copy
-        const sample = findSample(id)
+        const sample = findSample(id);
         if (sample) {
-          setPokemon(sample)
-          setNotice("Couldn't reach PokéAPI, showing the classroom sample entry.")
+          setPokemon(sample);
+          setNotice(
+            "Couldn't reach PokéAPI, showing the classroom sample entry.",
+          );
         } else {
-          setError("Couldn't reach PokéAPI. Check your connection and try again.")
+          setError(
+            "Couldn't reach PokéAPI. Check your connection and try again.",
+          );
         }
       })
       .finally(() => {
-        clearTimeout(timer)
-        if (!ignore) setLoading(false)
-      })
+        clearTimeout(timer);
+        if (!ignore) setLoading(false);
+      });
 
     return () => {
-      ignore = true
-      clearTimeout(timer)
-      controller.abort()
-    }
-  }, [id, attempt])
+      ignore = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [id, attempt]);
 
   if (loading) {
     return (
       <div className="container">
         <p className="loading-text">Loading Pokémon...</p>
       </div>
-    )
+    );
   }
 
   if (notFound) {
@@ -88,7 +92,7 @@ export default function PokemonDetailPage() {
           <Link to="/">Back to the field guide</Link>
         </div>
       </div>
-    )
+    );
   }
 
   if (error || !pokemon) {
@@ -97,17 +101,24 @@ export default function PokemonDetailPage() {
         <div className="empty-state">
           <h1>Couldn't load this Pokémon</h1>
           <p>{error || "The request timed out."}</p>
-          <button type="button" className="btn" onClick={() => setAttempt(attempt + 1)}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => setAttempt(attempt + 1)}
+          >
             Try again
           </button>
         </div>
       </div>
-    )
+    );
   }
 
-  const inTeam = team.some((p) => p.id === pokemon.id)
-  const full = team.length >= TEAM_SIZE
-  const stats = pokemon.stats.map((stat) => ({ name: stat.name, value: stat.value }))
+  const inTeam = team.some((p) => p.id === pokemon.id);
+  const full = team.length >= TEAM_SIZE;
+  const stats = pokemon.stats.map((stat) => ({
+    name: stat.name,
+    value: stat.value,
+  }));
 
   return (
     <div className="container">
@@ -124,13 +135,20 @@ export default function PokemonDetailPage() {
       <section className="detail-head">
         <div className="detail-art">
           <span className="card-number">{padNumber(pokemon.id)}</span>
-          <Artwork src={pokemon.image} alt={name + " sprite"} eager className="detail-image" />
+          <Artwork
+            src={pokemon.image}
+            alt={name + " sprite"}
+            eager
+            className="detail-image"
+          />
         </div>
         <div className="detail-info">
           <h1>{name}</h1>
           {pokemon.genus && <p className="muted">{pokemon.genus}</p>}
           <TypeList types={pokemon.types} />
-          {pokemon.description && <p className="description">{pokemon.description}</p>}
+          {pokemon.description && (
+            <p className="description">{pokemon.description}</p>
+          )}
 
           <dl className="fact-list">
             <div>
@@ -143,7 +161,9 @@ export default function PokemonDetailPage() {
             </div>
             <div>
               <dt>Habitat</dt>
-              <dd>{pokemon.habitat ? displayName(pokemon.habitat) : "Unknown"}</dd>
+              <dd>
+                {pokemon.habitat ? displayName(pokemon.habitat) : "Unknown"}
+              </dd>
             </div>
             <div>
               <dt>Abilities</dt>
@@ -166,9 +186,17 @@ export default function PokemonDetailPage() {
               disabled={full && !inTeam}
               onClick={() => toggleTeam(pokemon)}
             >
-              {inTeam ? "Remove from team" : full ? "Team is full" : "Add to team"}
+              {inTeam
+                ? "Remove from team"
+                : full
+                  ? "Team is full"
+                  : "Add to team"}
             </button>
-            {full && !inTeam && <small className="muted">Your team already has six Pokémon.</small>}
+            {full && !inTeam && (
+              <small className="muted">
+                Your team already has six Pokémon.
+              </small>
+            )}
             <Link className="btn secondary" to={"/compare?left=" + pokemon.id}>
               Compare
             </Link>
@@ -200,7 +228,11 @@ export default function PokemonDetailPage() {
             </div>
             <div>
               <dt>Growth rate</dt>
-              <dd>{pokemon.growthRate ? displayName(pokemon.growthRate) : "Unknown"}</dd>
+              <dd>
+                {pokemon.growthRate
+                  ? displayName(pokemon.growthRate)
+                  : "Unknown"}
+              </dd>
             </div>
             <div>
               <dt>Capture rate</dt>
@@ -218,10 +250,19 @@ export default function PokemonDetailPage() {
           {pokemon.evolution?.length ? (
             <ol className="evolution-list">
               {pokemon.evolution.map((stage) => (
-                <li key={stage.id} className={stage.id === pokemon.id ? "current" : ""}>
-                  <Link to={"/pokemon/" + stage.id}>{displayName(stage.name)}</Link>
-                  {stage.id === pokemon.id && <span className="current-tag">(this Pokémon)</span>}
-                  {stage.requirement && <span className="requirement">{stage.requirement}</span>}
+                <li
+                  key={stage.id}
+                  className={stage.id === pokemon.id ? "current" : ""}
+                >
+                  <Link to={"/pokemon/" + stage.id}>
+                    {displayName(stage.name)}
+                  </Link>
+                  {stage.id === pokemon.id && (
+                    <span className="current-tag">(this Pokémon)</span>
+                  )}
+                  {stage.requirement && (
+                    <span className="requirement">{stage.requirement}</span>
+                  )}
                 </li>
               ))}
             </ol>
@@ -231,5 +272,5 @@ export default function PokemonDetailPage() {
         </section>
       </div>
     </div>
-  )
+  );
 }
