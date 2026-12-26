@@ -2,6 +2,10 @@
 
 A small React Pokédex app made for the CodingBN React assignment. You can search and filter Pokémon, look at stats and type matchups, compare two Pokémon, build a team of six, and play a silhouette quiz.
 
+## Live URL
+
+https://coding-bn-pokedex.vercel.app
+
 ## Run it locally
 
 ```bash
