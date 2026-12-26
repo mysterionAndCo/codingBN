@@ -105,7 +105,7 @@ export default function QuizPage() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  });
+  }, [finished, rounds, index, selected, score, streak, bestStreak, bestScore]);
 
   if (finished) {
     const accuracy = Math.round((score / ROUNDS) * 100);

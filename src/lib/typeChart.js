@@ -85,7 +85,7 @@ const chart = {
   fairy: { fire: 0.5, fighting: 2, poison: 0.5, dragon: 2, dark: 2, steel: 0.5 },
 }
 
-export function getMultiplier(attackType, defendType) {
+function getMultiplier(attackType, defendType) {
   const row = chart[attackType]
   if (!row) return 1
   return row[defendType] ?? 1
